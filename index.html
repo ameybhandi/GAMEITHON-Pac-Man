@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bond Pac | Stamp Trail</title>
+  <meta name="claude:search" content="Bond Pac Stamp Trail is a dark retro maze arcade game in the browser. Steer Bond through a maze to collect coloured coin tokens over five rounds, earn a stamp each round and unlock a final prize. Pac-Man style with a spy theme.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shared SVG filter that gives the stamps a slightly rough, inked edge -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top bar: made-up brand (logo made in code) + HUD -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">BP</div>
+      <div>
+        <div class="brand-name">BOND PAC</div>
+        <div class="brand-sub">Stamp Trail &middot; Christmas</div>
+      </div>
+    </div>
+    <div class="hud">
+      <span>ROUND <strong id="round-num">1</strong>/5</span>
+      <span>TOKENS <strong id="tokens-left">0</strong></span>
+      <span>SPEED <strong id="speed">&#9646;</strong></span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="board-wrap">
+      <canvas id="game" width="680" height="520"></canvas>
+
+      <!-- "ROUND 2 / GO!" flash -->
+      <div id="banner" class="banner"></div>
+
+      <!-- Screen 1: start -->
+      <section id="start-screen" class="overlay">
+        <div class="panel">
+          <h1>BOND PAC</h1>
+          <p>Bond is on a job. Grab every coin in the maze. Clear all five rounds, collect all five stamps and unlock the prize.</p>
+          <p class="hint">Arrow keys or W A S D to move. On a phone, use the arrows below the maze.</p>
+          <button id="start-btn" class="btn btn-gold">Start</button>
+        </div>
+      </section>
+
+      <!-- Screen 2: round finished, blue "click!" button in the middle -->
+      <section id="round-screen" class="overlay hidden">
+        <div class="panel">
+          <h2>ROUND <span id="done-round">1</span> CLEARED</h2>
+          <p>Every coin is in. Bond did it clean.</p>
+          <button id="click-btn" class="btn btn-blue">click!</button>
+        </div>
+      </section>
+
+      <!-- Screen 3: this round's single stamp, glowing -->
+      <section id="stamp-screen" class="overlay hidden">
+        <div class="panel">
+          <h2 id="stamp-title">ROUND 1 STAMP</h2>
+          <div id="stamp-stage" class="stamp-stage"></div>
+          <p id="stamp-count"></p>
+          <p id="stamp-next" class="hint"></p>
+          <button id="next-btn" class="btn btn-red">Go to next round</button>
+        </div>
+      </section>
+
+      <!-- Screen 4: the full stamp trail and the prize -->
+      <section id="prize-screen" class="overlay hidden">
+        <div class="panel">
+          <h2 class="shine">PRIZE UNLOCKED</h2>
+          <p>All five stamps on the trail. Scan the code for your Christmas words.</p>
+          <div id="prize-trail" class="trail"></div>
+          <div class="qr-wrap"><canvas id="qr" width="148" height="148" aria-label="QR code with encouraging words"></canvas></div>
+          <p id="prize-words" class="words"></p>
+          <button id="again-btn" class="btn btn-gold">Play again</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- On-screen arrows for phones -->
+    <div class="dpad">
+      <button data-x="0" data-y="-1" aria-label="Up">&#9650;</button>
+      <button data-x="-1" data-y="0" aria-label="Left">&#9664;</button>
+      <button data-x="0" data-y="1" aria-label="Down">&#9660;</button>
+      <button data-x="1" data-y="0" aria-label="Right">&#9654;</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
